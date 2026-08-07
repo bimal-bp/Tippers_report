@@ -16,7 +16,6 @@
   --blue:#1f5c86;
   --blue-soft:#e7f1f8;
   --amber:#c96a2e;
-  --amber-soft:#faeade;
   --gold:#b98a1f;
   --gold-soft:#faf1da;
   --teal:#2c7a72;
@@ -26,8 +25,8 @@
   --rose:#a34a42;
   --rose-soft:#f6e8e6;
   --red:#c0392b;
-  --day-bar:#2563eb;
-  --night-bar:#f59e0b;
+  --day-bar:#4472C4;
+  --night-bar:#ED7D31;
   --radius:5px;
   --shadow:0 1px 2px rgba(27,36,48,.06), 0 1px 6px rgba(27,36,48,.04);
 }
@@ -109,23 +108,23 @@ input:focus-visible, button:focus-visible{ outline:2px solid var(--blue); outlin
 }
 .status-input:focus-visible{ border-bottom-color:var(--blue); outline:none; }
 
-/* Production Metrics — 20% larger */
+/* Production Metrics — enlarged ~20% */
 .metric-box{
-  flex:1 1 0; min-width:90px; background:#f7f8fa; border:1px solid var(--line);
-  border-radius:5px; padding:6px 10px;
+  flex:1 1 0; min-width:100px; background:#f7f8fa; border:1px solid var(--line);
+  border-radius:5px; padding:8px 12px;
 }
 .metric-box h3{
-  margin:0 0 4px; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  margin:0 0 4px; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
   color:var(--blue);
 }
 .metric-row{
-  display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:12px;
+  display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:13px;
   color:var(--ink-soft); margin-bottom:3px;
 }
 .metric-row:last-child{ margin-bottom:0; }
 .metric-row input{
-  width:56px; text-align:right; border:1px solid var(--line); border-radius:4px; padding:3px 6px;
-  font-size:12px; font-weight:600;
+  width:64px; text-align:right; border:1px solid var(--line); border-radius:4px; padding:3px 6px;
+  font-size:13px; font-weight:600;
 }
 
 /* ---------- Panels ---------- */
@@ -178,7 +177,7 @@ input:focus-visible, button:focus-visible{ outline:2px solid var(--blue); outlin
 .tipper-panel .data-table td{ text-align:center; }
 .tipper-panel .data-table input{ text-align:center; }
 .tipper-panel .data-table input.reg-input{
-  min-width:110px; width:100%; font-size:10px; font-weight:600;
+  min-width:120px; width:100%; font-size:11px; font-weight:600;
 }
 
 .summary-row td{ font-weight:700; background:var(--blue-soft); border-top:1px solid var(--line); border-bottom:none; }
@@ -244,7 +243,7 @@ input:focus-visible, button:focus-visible{ outline:2px solid var(--blue); outlin
 }
 .chart-control input[readonly]{ background:#f7f8fa; color:var(--ink); }
 
-/* ---------- Chart (Image Style) ---------- */
+/* ---------- Chart ---------- */
 .chart-svg-wrap{
   padding:4px 8px; flex:1 1 0; min-height:0;
   display:flex; align-items:center;
@@ -480,7 +479,7 @@ input:focus-visible, button:focus-visible{ outline:2px solid var(--blue); outlin
 (function(){
 "use strict";
 
-var STORAGE_KEY = 'sgxBoulderDashboard_v8';
+var STORAGE_KEY = 'sgxBoulderDashboard_v9';
 
 var defaultState = {
   date: '2026-08-07',
@@ -669,7 +668,7 @@ function updateRepairTotals(){
   document.getElementById('repairTotalYtd').textContent = inr(ytd);
 }
 
-/* ---------- chart (Image Style) ---------- */
+/* ---------- chart ---------- */
 function renderChart(){
   var wrap = document.getElementById('chartWrap');
   var data = state.tippers;
@@ -706,7 +705,6 @@ function renderChart(){
 
   var svg = '<svg class="chart-svg" viewBox="0 0 '+chartW+' '+chartH+'" preserveAspectRatio="none">';
 
-  // Grid lines
   var steps = 4;
   for(var s=0; s<=steps; s++){
     var val = Math.round(niceMax * s / steps);
@@ -715,10 +713,8 @@ function renderChart(){
     svg += '<text x="'+(marginLeft-4)+'" y="'+(y+3)+'" class="axis-num" text-anchor="end">'+val+'</text>';
   }
 
-  // Axis
   svg += '<line x1="'+marginLeft+'" y1="'+baseY+'" x2="'+(chartW-marginRight)+'" y2="'+baseY+'" class="axis-line"></line>';
 
-  // Bars
   data.forEach(function(t,i){
     var gx = marginLeft + 8 + i * groupW;
     var day = num(t.day), night = num(t.night);
@@ -726,7 +722,6 @@ function renderChart(){
     var nightH = (night/niceMax)*plotH;
     var label = escapeHtml(shortName(t.reg));
 
-    // Day bar
     if(day > 0){
       svg += '<rect class="bar-day-fill" x="'+gx+'" y="'+(baseY-dayH)+'" width="'+barW+'" height="'+dayH+'"></rect>';
       svg += '<text class="bar-value" x="'+(gx+barW/2)+'" y="'+(baseY-dayH-4)+'">'+day+'</text>';
@@ -734,7 +729,6 @@ function renderChart(){
       svg += '<text class="bar-value" x="'+(gx+barW/2)+'" y="'+(baseY-4)+'">0</text>';
     }
 
-    // Night bar
     if(night > 0){
       svg += '<rect class="bar-night-fill" x="'+(gx+barW+gap)+'" y="'+(baseY-nightH)+'" width="'+barW+'" height="'+nightH+'"></rect>';
       svg += '<text class="bar-value" x="'+(gx+barW+gap+barW/2)+'" y="'+(baseY-nightH-4)+'">'+night+'</text>';
@@ -742,14 +736,12 @@ function renderChart(){
       svg += '<text class="bar-value" x="'+(gx+barW+gap+barW/2)+'" y="'+(baseY-4)+'">0</text>';
     }
 
-    // Label
     svg += '<text class="bar-label" x="'+(gx+barW+gap/2)+'" y="'+(baseY+12)+'">'+label+'</text>';
   });
 
   svg += '</svg>';
   wrap.innerHTML = svg;
 
-  // Data table below chart
   var headRow = '<tr><th></th>';
   data.forEach(function(t){
     headRow += '<th>'+escapeHtml(shortName(t.reg))+'</th>';
@@ -767,12 +759,10 @@ function renderChart(){
   nightRow += '</tr>';
   document.getElementById('chartDataBody').innerHTML = dayRow + nightRow;
 
-  // Legend
   document.getElementById('chartLegend').innerHTML =
     '<span><span class="legend-sq legend-day"></span>FTD Day Trips</span>' +
     '<span><span class="legend-sq legend-night"></span>FTD Night Trips</span>';
 
-  // Wire inputs
   document.getElementById('chartDataBody').querySelectorAll('input').forEach(function(inp){
     inp.addEventListener('input', function(){
       var idx = Number(this.getAttribute('data-idx'));
