@@ -79,7 +79,7 @@ input:focus-visible, button:focus-visible{ outline:2px solid var(--blue); outlin
 
 /* ---------- Dashboard ---------- */
 .dashboard{
-  max-width:1400px; margin:0 auto; padding:6px 16px 4px;
+  max-width:1400px; margin:0 auto; padding:6px 16px 6px;
   height:calc(100vh - 36px);
   display:flex; flex-direction:column; gap:8px; overflow:hidden;
 }
@@ -145,13 +145,12 @@ input:focus-visible, button:focus-visible{ outline:2px solid var(--blue); outlin
 .purchase-head{ background:var(--green); }
 
 .main-grid{
-  flex:1 1 0; display:grid; grid-template-columns:1.05fr .85fr 1.1fr; gap:10px;
+  flex:1 1 0; display:grid; grid-template-columns: 0.3fr 0.25fr 0.45fr; gap:10px;
   min-height:0;
 }
 .side-stack{ display:flex; flex-direction:column; gap:10px; height:100%; }
 .bottom-grid{
-  flex:0 0 auto; display:grid; grid-template-columns:1.05fr .9fr 1fr; gap:10px;
-  height:150px;
+  flex:0 0 auto; display:grid; grid-template-columns: 1fr 1fr; gap:10px;
 }
 
 .table-scroll{ overflow:hidden; flex:1 1 0; }
@@ -172,6 +171,11 @@ input:focus-visible, button:focus-visible{ outline:2px solid var(--blue); outlin
 .data-table input:focus-visible{ border-color:var(--blue); outline:none; background:#fff; }
 .data-table input[type=number]{ text-align:right; }
 .reg-input{ font-weight:600; text-transform:uppercase; }
+
+/* Tipper log center aligned */
+.tipper-panel .data-table th,
+.tipper-panel .data-table td{ text-align:center; }
+.tipper-panel .data-table input{ text-align:center; }
 
 .summary-row td{ font-weight:700; background:var(--blue-soft); border-top:2px solid var(--line); border-bottom:none; }
 .summary-row-input td{ background:#f7f8fa; font-weight:600; }
@@ -222,7 +226,7 @@ input:focus-visible, button:focus-visible{ outline:2px solid var(--blue); outlin
 }
 .diesel-stock small{ font-size:9px; color:var(--ink-soft); }
 
-/* ---------- Chart ---------- */
+/* ---------- Chart with embedded inputs ---------- */
 .chart-caption{ padding:5px 10px 0; margin:0; font-size:11px; color:var(--ink-soft); }
 .chart-caption strong{ color:var(--ink); }
 .qty-input-row{ padding:3px 10px 0; font-size:10.5px; color:var(--ink-soft); font-weight:600; }
@@ -235,31 +239,51 @@ input:focus-visible, button:focus-visible{ outline:2px solid var(--blue); outlin
 .chart-legend i{ width:8px; height:8px; border-radius:2px; display:inline-block; }
 .leg-day{ background:var(--day-bar); }
 .leg-night{ background:var(--night-bar); }
-.chart-svg-wrap{ padding:2px 6px 2px; flex:1 1 0; min-height:0; display:flex; align-items:center; }
-.chart-svg{ display:block; width:100%; height:100%; }
-.bar-day{ fill:var(--day-bar); }
-.bar-night{ fill:var(--night-bar); }
-.bar-value{ font-size:8.5px; fill:var(--ink-soft); font-weight:600; }
-.bar-label{ font-size:7.5px; fill:var(--ink-soft); }
-.axis-line{ stroke:var(--line); stroke-width:1; }
-.grid-line{ stroke:#edf0f3; stroke-width:1; }
-.axis-num{ font-size:8px; fill:var(--ink-soft); }
-.chart-empty{ padding:10px; text-align:center; color:var(--ink-soft); font-size:11px; }
 
-/* Trip inputs under chart */
-.trip-inputs-wrap{ padding:0 10px 4px; flex:0 0 auto; max-height:130px; overflow:hidden; }
-.trip-inputs{ font-size:10px; }
-.trip-inputs th{ padding:2px 4px; font-size:8.5px; }
-.trip-inputs td{ padding:1px 4px; }
-.trip-inputs input{ width:42px; text-align:center; padding:1px 3px; font-size:10px; }
+.chart-bars-wrap{
+  padding:4px 8px; flex:1 1 0; min-height:0;
+  display:flex; align-items:flex-end;
+}
+.chart-bars{
+  display:flex; align-items:flex-end; justify-content:space-between;
+  width:100%; height:130px; gap:4px;
+}
+.bar-group{
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  flex:1 1 0; min-width:0;
+}
+.bar-pair{
+  display:flex; align-items:flex-end; gap:2px;
+  width:100%; justify-content:center;
+  height:100px;
+}
+.bar{
+  width:10px; border-radius:2px 2px 0 0; min-height:1px;
+}
+.bar-day{ background:var(--day-bar); }
+.bar-night{ background:var(--night-bar); }
+.bar-inputs{
+  display:flex; gap:2px; justify-content:center;
+}
+.bar-inputs input{
+  width:24px; text-align:center; font-size:9px; padding:1px;
+  border:1px solid var(--line); border-radius:3px;
+}
+.bar-label{
+  font-size:8px; color:var(--ink-soft);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  max-width:100%; text-align:center;
+}
+
+/* Purchase sub-panel inside chart */
+.purchase-sub{ border-top:1px solid var(--line); flex:0 0 auto; }
+.purchase-sub .panel-head{ padding:5px 10px; }
 
 /* ---------- Cost tables ---------- */
 .cost-table td:not(:first-child){ text-align:right; }
 .cost-table input{ text-align:right; }
 .cost-total-mtd{ background:var(--green-soft) !important; }
 .cost-total-ytd{ background:var(--gold-soft) !important; }
-
-.dash-footer{ text-align:center; font-size:10px; color:var(--ink-soft); padding-top:2px; flex:0 0 auto; }
 
 @media print{
   html,body{ height:auto; overflow:visible; }
@@ -361,9 +385,9 @@ input:focus-visible, button:focus-visible{ outline:2px solid var(--blue); outlin
     </div>
 
     <div class="side-stack">
-      <div class="panel" style="flex:1 1 0; min-height:0; display:flex; flex-direction:column;">
+      <div class="panel" style="flex:0 0 auto; display:flex; flex-direction:column;">
         <div class="panel-head working-head">Working Hours</div>
-        <div class="table-scroll" style="flex:1 1 0; overflow:hidden;">
+        <div class="table-scroll" style="max-height:130px; overflow:hidden;">
           <table class="data-table" id="workingTable">
             <thead><tr><th>Equipment</th><th>FTD</th><th>B/D Hrs</th><th></th></tr></thead>
             <tbody id="workingBody"></tbody>
@@ -386,12 +410,25 @@ input:focus-visible, button:focus-visible{ outline:2px solid var(--blue); outlin
       <p class="chart-caption" id="chartCaption">Day 0 · Night 0 · FTD 0 · 0 Mt</p>
       <div class="qty-input-row">Qty moved (Mt)<input type="number" id="boulderQty"></div>
       <div class="chart-legend"><span><i class="leg-day"></i>Day</span><span><i class="leg-night"></i>Night</span></div>
-      <div class="chart-svg-wrap" id="chartWrap"></div>
-      <div class="trip-inputs-wrap">
-        <table class="data-table trip-inputs" id="tripInputsTable">
-          <thead><tr><th>Tipper</th><th>Day</th><th>Night</th></tr></thead>
-          <tbody id="tripInputsBody"></tbody>
-        </table>
+      <div class="chart-bars-wrap" id="chartWrap"><div class="chart-bars" id="chartBars"></div></div>
+
+      <div class="purchase-sub">
+        <div class="panel-head purchase-head">Purchase Cost</div>
+        <div class="table-scroll">
+          <table class="data-table cost-table" id="purchaseTable">
+            <thead><tr><th></th><th>MTD</th><th>YTD</th><th></th></tr></thead>
+            <tbody id="purchaseBody"></tbody>
+            <tfoot>
+              <tr class="summary-row">
+                <td><span class="auto-tag">&Sigma;</span>Total</td>
+                <td id="purchaseTotalMtd" class="cost-total-mtd">₹0</td>
+                <td id="purchaseTotalYtd" class="cost-total-ytd">₹0</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <button type="button" class="add-row-btn" id="addPurchaseBtn">+ Add item</button>
       </div>
     </div>
   </section>
@@ -422,33 +459,15 @@ input:focus-visible, button:focus-visible{ outline:2px solid var(--blue); outlin
         </tfoot>
       </table>
     </div>
-
-    <div class="panel">
-      <div class="panel-head purchase-head">Purchase Cost</div>
-      <div class="table-scroll">
-        <table class="data-table cost-table" id="purchaseTable">
-          <thead><tr><th></th><th>MTD</th><th>YTD</th><th></th></tr></thead>
-          <tbody id="purchaseBody"></tbody>
-          <tfoot>
-            <tr class="summary-row">
-              <td><span class="auto-tag">&Sigma;</span>Total</td>
-              <td id="purchaseTotalMtd" class="cost-total-mtd">₹0</td>
-              <td id="purchaseTotalYtd" class="cost-total-ytd">₹0</td>
-              <td></td>
-            </tr>
-          </tfoot>
-        </table>
-      </div>
-      <button type="button" class="add-row-btn" id="addPurchaseBtn">+ Add item</button>
-    </div>
   </section>
+
 </main>
 
 <script>
 (function(){
 "use strict";
 
-var STORAGE_KEY = 'sgxBoulderDashboard_v4';
+var STORAGE_KEY = 'sgxBoulderDashboard_v5';
 
 var defaultState = {
   date: '2026-08-07',
@@ -538,7 +557,6 @@ function scheduleSave(){
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       ind.textContent = 'Saved';
       ind.classList.add('saved');
-      document.getElementById('lastSavedText').textContent = 'last saved ' + new Date().toLocaleTimeString('en-IN');
     }catch(err){
       ind.textContent = 'Save failed';
     }
@@ -574,7 +592,6 @@ function updateTipperTotals(){
   document.getElementById('tipperFtdKmr').textContent = sum('kmr').toLocaleString('en-IN',{maximumFractionDigits:1});
   document.getElementById('tipperFtdHmr').textContent = sum('hmr').toLocaleString('en-IN',{maximumFractionDigits:1});
   document.getElementById('tipperFtdBd').textContent = sum('bd').toLocaleString('en-IN',{maximumFractionDigits:1});
-  renderChart();
 }
 
 /* ---------- working hours ---------- */
@@ -640,79 +657,73 @@ function updateRepairTotals(){
   document.getElementById('repairTotalYtd').textContent = inr(ytd);
 }
 
-/* ---------- trip inputs (under chart) ---------- */
-function renderTripInputs(){
-  var tbody = document.getElementById('tripInputsBody');
-  tbody.innerHTML = state.tippers.map(function(t,i){
-    return '<tr data-index="'+i+'">'
-      + '<td>'+escapeHtml(shortName(t.reg))+'</td>'
-      + '<td><input type="number" data-field="day" value="'+t.day+'"></td>'
-      + '<td><input type="number" data-field="night" value="'+t.night+'"></td>'
-      + '</tr>';
-  }).join('');
-}
-
-/* ---------- chart ---------- */
+/* ---------- chart with inline inputs ---------- */
 function renderChart(){
-  var wrap = document.getElementById('chartWrap');
+  var wrap = document.getElementById('chartBars');
   var data = state.tippers;
-  var dayTotal = data.reduce(function(a,t){ return a + num(t.day); }, 0);
-  var nightTotal = data.reduce(function(a,t){ return a + num(t.night); }, 0);
-  document.getElementById('chartCaption').innerHTML =
-    '<span class="auto-tag">&Sigma;</span>Day <strong>'+dayTotal+'</strong> · Night <strong>'+nightTotal+'</strong> · FTD <strong>'+(dayTotal+nightTotal)+'</strong> · <strong>'+num(state.boulderQty).toLocaleString('en-IN')+'</strong> Mt';
-
-  if(data.length === 0){
-    wrap.innerHTML = '<p class="chart-empty">Add tippers to see chart.</p>';
-    return;
-  }
 
   var maxVal = 1;
   data.forEach(function(t){ maxVal = Math.max(maxVal, num(t.day), num(t.night)); });
   var niceMax = Math.ceil(maxVal * 1.25);
   if(niceMax < 1) niceMax = 1;
 
-  var chartH = 160, plotH = 100, baseY = 120;
-  var marginLeft = 30, marginRight = 8;
-  var containerWidth = wrap.clientWidth || 400;
-  var chartW = Math.max(300, containerWidth - 12);
-  var availableW = chartW - marginLeft - marginRight;
-
-  var groupW = availableW / data.length;
-  var barW = Math.max(6, groupW * 0.32);
-  var gap = Math.max(2, groupW * 0.08);
-  var groupGap = Math.max(3, groupW * 0.12);
-  groupW = barW * 2 + gap + groupGap;
-
-  var gridLines = '';
-  var steps = 4;
-  for(var s=0; s<=steps; s++){
-    var val = Math.round(niceMax * s / steps);
-    var y = baseY - (val/niceMax)*plotH;
-    gridLines += '<line x1="'+marginLeft+'" y1="'+y+'" x2="'+(chartW-marginRight)+'" y2="'+y+'" class="grid-line"></line>';
-    gridLines += '<text x="'+(marginLeft-4)+'" y="'+(y+3)+'" class="axis-num" text-anchor="end">'+val+'</text>';
-  }
-
-  var bars = '';
-  data.forEach(function(t,i){
-    var gx = marginLeft + 8 + i * groupW;
+  wrap.innerHTML = '';
+  data.forEach(function(t, i){
     var day = num(t.day), night = num(t.night);
-    var dayH = (day/niceMax)*plotH;
-    var nightH = (night/niceMax)*plotH;
+    var dayPct = (day / niceMax) * 100;
+    var nightPct = (night / niceMax) * 100;
     var label = escapeHtml(shortName(t.reg));
-    bars += '<g>'
-      + '<rect class="bar-day" x="'+gx+'" y="'+(baseY-dayH)+'" width="'+barW+'" height="'+dayH+'"><title>'+label+' · Day '+day+'</title></rect>'
-      + (day>0 ? '<text class="bar-value" x="'+(gx+barW/2)+'" y="'+(baseY-dayH-3)+'" text-anchor="middle">'+day+'</text>' : '')
-      + '<rect class="bar-night" x="'+(gx+barW+gap)+'" y="'+(baseY-nightH)+'" width="'+barW+'" height="'+nightH+'"><title>'+label+' · Night '+night+'</title></rect>'
-      + (night>0 ? '<text class="bar-value" x="'+(gx+barW+gap+barW/2)+'" y="'+(baseY-nightH-3)+'" text-anchor="middle">'+night+'</text>' : '')
-      + '<text class="bar-label" x="'+(gx+barW+gap/2)+'" y="'+(baseY+10)+'" transform="rotate(45 '+(gx+barW+gap/2)+' '+(baseY+10)+')">'+label+'</text>'
-      + '</g>';
+
+    var group = document.createElement('div');
+    group.className = 'bar-group';
+    group.innerHTML =
+      '<div class="bar-pair">' +
+        '<div class="bar bar-day" style="height:'+dayPct+'%" title="'+label+' Day '+day+'"></div>' +
+        '<div class="bar bar-night" style="height:'+nightPct+'%" title="'+label+' Night '+night+'"></div>' +
+      '</div>' +
+      '<div class="bar-inputs">' +
+        '<input type="number" data-idx="'+i+'" data-field="day" value="'+day+'">' +
+        '<input type="number" data-idx="'+i+'" data-field="night" value="'+night+'">' +
+      '</div>' +
+      '<div class="bar-label">'+label+'</div>';
+    wrap.appendChild(group);
   });
 
-  wrap.innerHTML = '<svg viewBox="0 0 '+chartW+' '+chartH+'" style="width:100%;height:100%;display:block;" role="img" aria-label="Boulder trips by tipper">'
-    + gridLines
-    + '<line x1="'+marginLeft+'" y1="'+baseY+'" x2="'+(chartW-marginRight)+'" y2="'+baseY+'" class="axis-line"></line>'
-    + bars
-    + '</svg>';
+  wrap.querySelectorAll('input').forEach(function(inp){
+    inp.addEventListener('input', function(){
+      var idx = Number(this.getAttribute('data-idx'));
+      var field = this.getAttribute('data-field');
+      var val = this.value === '' ? 0 : Number(this.value);
+      state.tippers[idx][field] = val;
+      refreshChart();
+      scheduleSave();
+    });
+  });
+
+  refreshChart();
+}
+
+function refreshChart(){
+  var data = state.tippers;
+  var maxVal = 1;
+  data.forEach(function(t){ maxVal = Math.max(maxVal, num(t.day), num(t.night)); });
+  var niceMax = Math.ceil(maxVal * 1.25);
+  if(niceMax < 1) niceMax = 1;
+
+  var dayTotal = 0, nightTotal = 0;
+  var groups = document.getElementById('chartBars').querySelectorAll('.bar-group');
+  groups.forEach(function(g, i){
+    var t = data[i];
+    var day = num(t.day), night = num(t.night);
+    dayTotal += day; nightTotal += night;
+    g.querySelector('.bar-day').style.height = (day / niceMax * 100) + '%';
+    g.querySelector('.bar-night').style.height = (night / niceMax * 100) + '%';
+    g.querySelector('.bar-day').title = shortName(t.reg) + ' Day ' + day;
+    g.querySelector('.bar-night').title = shortName(t.reg) + ' Night ' + night;
+  });
+
+  document.getElementById('chartCaption').innerHTML =
+    '<span class="auto-tag">&Sigma;</span>Day <strong>'+dayTotal+'</strong> · Night <strong>'+nightTotal+'</strong> · FTD <strong>'+(dayTotal+nightTotal)+'</strong> · <strong>'+num(state.boulderQty).toLocaleString('en-IN')+'</strong> Mt';
 }
 
 /* ---------- simple field binding ---------- */
@@ -745,7 +756,7 @@ function bindSimpleFields(){
   qtyEl.value = state.boulderQty;
   qtyEl.addEventListener('input', function(){
     state.boulderQty = qtyEl.value === '' ? 0 : Number(qtyEl.value);
-    renderChart();
+    refreshChart();
     scheduleSave();
   });
 
@@ -767,7 +778,6 @@ function wireEditableTable(bodyEl, arr, opts){
     var val = e.target.type === 'number' ? (e.target.value === '' ? 0 : Number(e.target.value)) : e.target.value;
     arr[idx][field] = val;
     if(opts && opts.onInput) opts.onInput();
-    if(opts.key === 'tipper' && field === 'reg') renderTripInputs();
     scheduleSave();
   });
   bodyEl.addEventListener('click', function(e){
@@ -805,7 +815,7 @@ function newDay(){
   renderTipperRows();
   renderWorkingRows();
   renderMaintRows();
-  renderTripInputs();
+  renderChart();
   scheduleSave();
 }
 
@@ -818,29 +828,17 @@ function init(){
   renderWorkingRows();
   renderMaintRows();
   renderPurchaseRows();
-  renderTripInputs();
   updateRepairTotals();
   renderChart();
 
-  wireEditableTable(document.getElementById('tipperBody'), state.tippers, {key:'tipper', onInput:updateTipperTotals, rerender:function(){ renderTipperRows(); renderTripInputs(); }});
+  wireEditableTable(document.getElementById('tipperBody'), state.tippers, {key:'tipper', onInput:updateTipperTotals, rerender:renderTipperRows});
   wireEditableTable(document.getElementById('workingBody'), state.workingHours, {key:'working', onInput:updateWorkingTotals, rerender:renderWorkingRows});
   wireEditableTable(document.getElementById('maintBody'), state.maintenance, {key:'maint', onInput:null, rerender:renderMaintRows});
   wireEditableTable(document.getElementById('purchaseBody'), state.purchaseCost, {key:'purchase', onInput:updatePurchaseTotals, rerender:renderPurchaseRows});
 
-  // Trip inputs under chart
-  document.getElementById('tripInputsBody').addEventListener('input', function(e){
-    var field = e.target.getAttribute('data-field');
-    if(!field) return;
-    var idx = Number(e.target.closest('tr').getAttribute('data-index'));
-    var val = e.target.value === '' ? 0 : Number(e.target.value);
-    state.tippers[idx][field] = val;
-    renderChart();
-    scheduleSave();
-  });
-
   document.getElementById('addTipperBtn').addEventListener('click', function(){
     state.tippers.push({reg:'', kmr:0, hmr:0, bd:0, day:0, night:0});
-    renderTipperRows(); renderTripInputs(); scheduleSave();
+    renderTipperRows(); renderChart(); scheduleSave();
   });
   document.getElementById('addMaintBtn').addEventListener('click', function(){
     state.maintenance.push({equip:'', activity:''});
